@@ -1,0 +1,14 @@
+Check the single exceptional index and all word orders
+50 products; 4360 nonconstant words; 152 incorrect filter orders detected
+
+Verify the uniform scalar envelopes, including negative controls
+19 universal scalar budgets verified; 8 rejected inputs
+slope stationarity and value identity; wrong r factor detected
+
+Compare binomial seeds and internally entangled vectors with Arb
+252 bits, L = 9000000 five tensor seeds enclosed, five sign controls, 63 strict gaps, sample minimum [1.1712925e-23 +/- 4.65e-31]
+368 bits, L = 12000000 five tensor seeds enclosed, five sign controls, 63 strict gaps, sample minimum [1.1712925e-23 +/- 4.65e-31]
+
+Check the corrected derivative on complex perturbations
+80 trials, max corrected stationarity error 1.02e-08
+uncorrected derivative absolute value above 0.1 in all probes
