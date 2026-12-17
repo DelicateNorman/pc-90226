@@ -17,7 +17,7 @@ def examine(bits,L):
     assert not (1+z).log()/z>A('0.9999')  # direct addition loses this scale
     # Independent binomial spectrum and adjacent-subset matrix elements.
     for n in (1,2,3,5,8):
-        assert L>=10**6*n+8*A(4).log()
+        assert L>=1024 and n*16*r*L<=A('1e-14')
         rest=sum(comb(n,k)*z**(k-1)*k*L for k in range(1,n+1))
         entropy=n*z.log1p()/z+rest/(1+z)**n
         edges=sum(comb(n,k)*(n-k)*z**k for k in range(n))
@@ -44,5 +44,5 @@ def examine(bits,L):
           "strict gaps, sample minimum",best.str(8))
 
 if __name__=="__main__":
-    examine(252,9000000)
-    examine(368,12000000)
+    examine(252,1024)
+    examine(368,2048)

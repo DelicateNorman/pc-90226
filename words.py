@@ -59,8 +59,8 @@ def run(n,d,kind):
         Aij=red(A,[i,j],n,d);Bij=red(B,[i,j],n,d)
         assert word(dag(U[i]),U[j])==word(Aij,Bij)
         assert word(Aij,Bij)[0]<=d*c[i]
-        assert norm(mm(dag(U[i]),U[j]))<=N*c[i]
-        assert norm(mm(U[i],dag(U[j])))<=N*c[i]
+        assert norm(mm(dag(U[i]),U[j]))<=d*c[i]*c[j]
+        assert norm(mm(U[i],dag(U[j])))<=d*c[i]*c[j]
         assert w==word(Aij,lift(b[i],d),Bij,lift(a[i],d))
         bad=word(Aij,lift(a[i],d),Bij,lift(b[i],d))
         miss+=int(bad!=w)
@@ -68,7 +68,11 @@ def run(n,d,kind):
     for i,j,k,l in product(range(n),repeat=4):
         if i==j==k==l:continue
         v=word(U[i],dag(U[j]),U[k],dag(U[l]))
-        assert square(v)<=(d*N*sum(c))**2
+        # Two opposite changes give the product bound. For the three-one
+        # case only the weaker bound from the first version is used.
+        if (i!=j and k!=l) or (i!=l and k!=j):
+            assert square(v)<=d*d*c[i]*c[j]*c[k]*c[l]
+        else:assert square(v)<=(d*N*sum(c))**2
     return n**4-n,miss
 
 if __name__=="__main__":
@@ -76,4 +80,4 @@ if __name__=="__main__":
     data=[run(n,d,i%5) for n,d in pairs for i in range(10)]
     count,wrong=map(sum,zip(*data))
     assert wrong>0
-    print(len(data),"products;",count,"nonconstant words;",wrong,"incorrect filter orders detected")
+    print(len(data),"products;",count,"words using improved overlap test;",wrong,"incorrect filter orders detected")

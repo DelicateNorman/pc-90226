@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess
 
-parts='result swap reference scale functional remainder compare finish scope'.split()
+parts='result swap orthogonal reference scale functional remainder compare collect finish scope'.split()
 doc=[]
 for key in parts:
     p=Path(key+'.md').read_text()

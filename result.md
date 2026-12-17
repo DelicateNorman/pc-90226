@@ -8,11 +8,11 @@ $$
 $$
 If
 $$
- L\ge10^6 n+8\ln d, \tag{1}
+ L\ge1024,\qquad n d^2 r L\le10^{-14}, \tag{1}
 $$
 then $E_F(\rho_{d,p}^{\otimes n})=n e(p)$ in bits. The constant is intentionally conservative.
 
-This gives a nonempty interval of **exact** additivity for each finite power. At fixed $d$ the interval permits $n$ growing proportionally to $\ln(1/(p-1/2))$ with a sufficiently small coefficient. It is not uniform over all powers at a fixed $p>1/2$, so we do **not** conclude $E_C=e(p)$.
+This gives a nonempty interval of **exact** additivity for each finite power. At fixed $d$, writing $\epsilon=p-1/2\downarrow0$, it allows $n$ of order $1/(\epsilon\ln(1/\epsilon))$ with sufficiently small prefactor. This strengthens the logarithmic growth in [our first version](https://github.com/DelicateNorman/pc-90226/tree/3f3e61ec267298058527dca5dc12c6c59cbf114f). It is not uniform over all powers at a fixed $p>1/2$, so we do **not** conclude $E_C=e(p)$.
 
 ## A stronger pure-state assertion
 

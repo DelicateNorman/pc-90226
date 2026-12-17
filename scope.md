@@ -4,9 +4,9 @@
 
 **Consequence for a possible saving.** At fixed $d,p$ any strict saving in a finite power needs
 $$
- n>10^{-6}\big(\ln(1/r^2)-8\ln d\big).
+ n>\frac{10^{-14}}{d^2 r L}\qquad (L\ge1024).
 $$
-For example, keeping $d$ fixed and taking $r\downarrow0$, a disproof along a sequence of parameters must use unboundedly many copies. The explicit bound is meaningful only extremely close to the separability threshold. It supplies no lower bound of $e(p)$ for the **regularized** cost at fixed $p$.
+For example at $d=3$ and $r=e^{-512}$, (1) allows more than $10^{204}$ copies. The explicit bound is meaningful only extremely close to the separability threshold. It supplies no lower bound of $e(p)$ for the **regularized** cost at fixed $p$. The earlier sufficient condition $L\ge10^6 n+8\ln d$ implies (1): then $nd^2rL\le 10^{-6}L^2e^{-L/4}$ with $L\ge10^6$.
 
 ## Relation to previous work
 

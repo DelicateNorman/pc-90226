@@ -60,7 +60,12 @@ def examine(d,n,kind):
     e=1e-10
     assert abs(ip(P,W)-c)<e
     assert D<=4*delta+2*d*d*c+e
-    assert ns(T(P-ref))<=n*D+7*n*n*d*d*c+e
+    Q=P-ref
+    v=T(Q)
+    assert abs(ip(v,Q))<=7*d*d*c+e
+    assert ns(v)<=n*D+7*n*d*d*c+e
+    assert ip(v,T(v))>=-6*n*n*d*d*c-e
+    assert ns(T(v))<=3*n*n*D+7*n**3*d**3*c+e
     assert ns(W@W.conj().T)<=n-delta+n**4*d*c+e
     assert np.linalg.norm(W,2)**2<=1+2*n*n*np.sqrt(max(0,c))+e
 
@@ -71,7 +76,7 @@ def examine(d,n,kind):
         for I in combinations(range(n),k):
             f=ref
             for i in I:f=flip(f,i)
-            assert abs(np.vdot(f,P))<=3*d*d*c+e
+            for i in I:assert abs(np.vdot(f,P))<=3*d*d*ip(red(A,i),red(B,i))+e
             Z0+=a0*((-r)**k/r)*f
     L=-2*log(r)
     b=L/(1-r*r);t=b*r

@@ -7,16 +7,15 @@ $$
 Use real derivatives throughout. Define
 $$
  \begin{aligned}
- \Phi(Z)&=2\|Z\|^2-\operatorname{Tr}[(ZZ^*)^2],\\
- G(Z)&=\sum_i g(\sigma_i(Z)),\qquad
- g(x)=-x^2\ln x^2-x^2+x^4,\quad g(0)=0,\\
+ \Psi(Z)&=\sum_i \psi(\sigma_i(Z)),\quad G(Z)=\sum_i g(\sigma_i(Z)),\\
+ g(x)&=x^2(1-\ln x^2)-\psi(x),\quad g(0)=0,\\
  C(Z)&=r^{-2}h(1-r^2\|Z\|^2)-\|Z\|^2.
  \end{aligned}
 $$
-Here $\sigma_i$ are singular values. For $\|Z\|\le M$ define $a=a(Z)$ as above. Consider the following function on that ball, **without imposing any orthogonality**:
+Here $\sigma_i$ are singular values. We use an even $C^1$ function $\psi$, specified below, which equals $2x^2-x^4$ for $|x|\le2$. For $\|Z\|\le M$ define $a=a(Z)$ as above. Consider the following function on that ball, **without imposing any orthogonality**:
 $$
  \begin{aligned}
- J(P,Z)&=L\|Z\|^2+\Phi(Z)+G(Z)+ C(Z)+t\langle Z,TZ\rangle\\
+ J(P,Z)&=L\|Z\|^2+\Psi(Z)+G(Z)+ C(Z)+t\langle Z,TZ\rangle\\
  &\quad + (b/r)a^2 c + 2b a\langle TP,Z\rangle+2nt a_0\langle P,Z\rangle .
  \end{aligned} \tag{9}
 $$
